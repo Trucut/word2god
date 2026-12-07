@@ -4,7 +4,7 @@ An interactive timeline of the prophets of the Quran.
 
 An interactive, visual timeline of the 25 prophets named in the Quran, from Adam to Muhammad ﷺ, all calling to worship the One God.
 
-**Live site:** https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+**Live site:** https://trucut.github.io/word2god/
 
 ## Features
 - Swipe through the prophets, with picture cards instead of long text
@@ -14,7 +14,7 @@ An interactive, visual timeline of the 25 prophets named in the Quran, from Adam
 
 ## Publish on GitHub Pages
 1. Create a new public repository on GitHub.
-2. Upload ALL files in this folder: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `README.md` (Add file → Upload files).
+2. Upload ALL files in this folder: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.jpeg`, `icon-512.jpeg`, `README.md` (Add file → Upload files).
 3. Go to Settings → Pages → Build and deployment.
 4. Under Source choose "Deploy from a branch", then branch `main` and folder `/ (root)`, and Save.
 5. After a minute your site is live at the link above.
