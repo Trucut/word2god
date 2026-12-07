@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word2GOD · One God, One Message</title>
+<style>
+:root{--bg:#0b1020;--bg2:#141b34;--card:rgba(255,255,255,.07);--ink:#f4efe2;--mute:#a9b0c8;--gold:#e9c46a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fbf6ea;--bg2:#efe4c8;--card:rgba(20,30,60,.06);--ink:#1a2036;--mute:#5b6280;--gold:#b5820f;color-scheme:light}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 12px 16px;background:linear-gradient(var(--bg) 80%,transparent)}
+#dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--mute);opacity:.35;cursor:pointer;transition:.3s}
+#dots i.on{background:var(--gold);opacity:1;transform:scale(1.7);box-shadow:0 0 10px var(--gold)}
+#now{text-align:center;font-size:12px;letter-spacing:.2em;color:var(--mute);margin-top:8px;text-transform:uppercase}
+#track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-top:150px;position:relative}
+#track::-webkit-scrollbar{display:none}
+#track::before{content:"";position:absolute;left:0;top:50%;height:2px;width:100%;pointer-events:none}
+.p{flex:0 0 min(88vw,400px);scroll-snap-align:center;padding:8px 10px 74px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;scrollbar-width:none;position:relative}
+.p::-webkit-scrollbar{display:none}
+.intro{flex-basis:min(92vw,460px);justify-content:center;text-align:center}
+.intro h1{font-size:clamp(34px,9vw,54px);margin:0;line-height:1.05;color:var(--gold)}
+.intro .ar{font-size:30px;margin:6px 0}
+.intro p{color:var(--mute);margin:0;font-size:17px}
+.hint{animation:nudge 1.6s infinite;font-size:34px;color:var(--gold)}
+@keyframes nudge{50%{transform:translateX(12px)}}
+.n{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+.sym{font-size:78px;width:136px;height:136px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,hsla(var(--h),80%,60%,.35),transparent 70%);box-shadow:0 0 0 1px hsla(var(--h),80%,65%,.4);opacity:.4;transform:scale(.8);transition:.6s}
+.p.on .sym{opacity:1;transform:scale(1);animation:fl 5s ease-in-out infinite,hbg 1.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.name{font-size:34px;margin:0;line-height:1}
+.arn{font-size:26px;color:hsl(var(--h),75%,68%);margin-top:-4px}
+.sc{width:100%;display:flex;flex-direction:column;gap:8px}
+.s{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid hsla(var(--h),60%,60%,.25);border-radius:16px;padding:10px 14px;opacity:0;transform:translateX(30px);transition:.5s}
+.p.on .s{opacity:1;transform:none}
+.p.on .s:nth-child(2){transition-delay:.15s}.p.on .s:nth-child(3){transition-delay:.3s}.p.on .s:nth-child(4){transition-delay:.45s}
+.s b{font-size:34px;font-weight:400;min-width:42px;text-align:center}
+.s span{font-size:16px;line-height:1.25}
+.m{font-size:14px;color:var(--bg);background:var(--gold);padding:6px 14px;border-radius:99px;font-weight:bold;letter-spacing:.03em}
+.msg{font-size:12px;color:var(--mute);letter-spacing:.12em}
+.muslim{width:100%;text-align:center;padding:14px;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(233,196,106,.22),transparent);box-shadow:0 0 30px rgba(233,196,106,.25)}
+.muslim big{display:block;font-size:34px;color:var(--gold)}
+.muslim span{font-size:15px}
+#foot{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(transparent,var(--bg) 60%)}
+#foot button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:20px;cursor:pointer}
+#foot div{font-size:13px;color:var(--gold);letter-spacing:.1em;text-align:center}
+#top{font-size:12px;line-height:1.3;text-align:center;color:var(--gold);padding:0 46px;letter-spacing:.03em}
+#zb{position:absolute;right:10px;top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:16px;cursor:pointer}
+.ttl{font-size:14px;color:var(--gold);text-align:center;margin-top:-4px}
+.spk{font-size:13px;background:rgba(233,196,106,.18);border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:99px}
+#zv{display:none;position:fixed;inset:0;z-index:4;padding-top:calc(env(safe-area-inset-top,0px) + 64px);touch-action:pan-y;background:var(--bg);overflow:hidden}
+body.z #zv{display:block}body.z #track,body.z #foot,body.z #dots,body.z #now{display:none}
+#zc{position:relative;height:calc(100% - 76px)}
+.zl{position:absolute;left:0;right:0;top:25px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.zn0{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;overflow-wrap:anywhere;height:100%;padding:0 4px;cursor:pointer}
+.zs{font-size:30px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px hsla(var(--h),80%,65%,.6),0 0 16px hsla(var(--h),80%,60%,.4);flex:none}
+.zk{position:absolute;top:0;right:3px;font-size:11px}
+.s,.zi{cursor:pointer}
+#ov{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(5,8,20,.82);backdrop-filter:blur(8px);cursor:pointer;animation:oi .35s ease both}
+#ov.out{animation:oo .35s ease both}
+@keyframes oi{from{opacity:0;transform:scale(.5)}}
+@keyframes oo{to{opacity:0;transform:scale(.4)}}
+.ob{max-height:88vh;overflow-y:auto;max-width:min(88vw,420px);text-align:center;padding:24px;color:#f4efe2}
+.oe{font-size:110px;line-height:1.1;animation:fl 4s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(233,196,106,.6))}
+.ob h3{font-size:24px;margin:8px 0;color:#e9c46a}.ob p{font-size:17px;line-height:1.5;margin:8px 0}
+.ob small{display:block;font-size:12px;color:#a9b0c8;margin-top:12px}.ob em{display:block;font-size:12px;color:#e9c46a;margin-top:14px;letter-spacing:.15em}
+.mr{font-size:15px;line-height:1.55;text-align:left;margin:10px 0;color:#d8d3c4}
+.mb{background:none;border:1px solid #e9c46a;color:#e9c46a;border-radius:99px;padding:6px 16px;font-size:14px;margin-top:6px}
+.beat{animation:hb 1.4s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(233,196,106,.2)}14%{transform:scale(1.05);box-shadow:0 0 36px rgba(233,196,106,.6)}28%{transform:scale(1)}42%{transform:scale(1.07);box-shadow:0 0 44px rgba(233,196,106,.7)}70%{transform:scale(1)}}
+.hbi{display:inline-block;animation:hbi 1.4s ease-in-out infinite}
+@keyframes hbi{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1)}42%{transform:scale(1.35)}70%{transform:scale(1)}}
+@keyframes hbg{0%,100%{box-shadow:0 0 0 1px hsla(var(--h),80%,65%,.4)}14%{box-shadow:0 0 0 3px hsla(var(--h),80%,65%,.6),0 0 30px hsla(var(--h),80%,60%,.6)}28%{box-shadow:0 0 0 1px hsla(var(--h),80%,65%,.4)}42%{box-shadow:0 0 0 4px hsla(var(--h),80%,65%,.7),0 0 42px hsla(var(--h),80%,60%,.7)}70%{box-shadow:0 0 0 1px hsla(var(--h),80%,65%,.4)}}
+.zs{animation:hbz 1.4s ease-in-out infinite}
+@keyframes hbz{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.14)}70%{transform:scale(1)}}
+.tr{display:block;font-size:13px;color:var(--mute);font-style:normal;margin-top:2px}
+#mm{position:absolute;left:10px;top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:18px;cursor:pointer}
+#sh{position:fixed;inset:0;z-index:10;display:none;background:rgba(5,8,20,.7);align-items:flex-end;justify-content:center}
+#sh.on{display:flex}
+.sb{width:min(100%,440px);max-height:85vh;overflow:auto;background:var(--bg2);border:1px solid var(--gold);border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));color:var(--ink)}
+.sb h4{margin:14px 0 6px;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.bt{display:block;width:100%;text-align:center;padding:11px;margin:6px 0;border-radius:12px;border:1px solid var(--gold);background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+.bt.g{background:var(--gold);color:var(--bg);font-weight:bold}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.sb textarea,.sb input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--mute);background:var(--card);color:var(--ink);font:inherit;font-size:15px;margin:4px 0}
+.ref,.zr{font-size:12px;color:var(--mute);text-align:center;line-height:1.4;width:100%;border-top:1px dashed var(--mute);padding-top:8px;margin-top:4px}
+.gh{width:100%;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid hsla(var(--h),60%,60%,.4);padding:8px 0 3px;margin-top:4px;text-align:left}
+.zn{font-size:13px;font-weight:bold}.zt{font-size:12px;color:var(--gold)}
+.zi{font-size:12px;background:var(--card);border-radius:10px;padding:4px 7px;width:100%;text-align:left}.zi b{font-weight:400;margin-right:6px}
+#zh{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:12px;justify-content:center;align-items:center;font-size:12px;color:var(--mute)}
+#zh button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);font-size:20px}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1020"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word2GOD"><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</head>
+<body>
+<div id="bar"><div id="top">Traditionally ~124,000 prophets were sent by God · only 25 are named in the Quran</div><button id="zb" aria-label="Zoomable timeline">🔍</button><div id="dots"></div><div id="now"></div></div>
+<div id="track"></div>
+<div id="zv"><div id="zc"></div><div id="zh"><button id="zm">−</button><span>Pinch / scroll to zoom · tap to open</span><button id="zp">+</button></div></div>
+<div id="foot"><button id="pv" aria-label="Previous">←</button><div>ONE MESSAGE · WORSHIP THE ONE GOD<br><span style="font-size:18px;letter-spacing:0">لا إله إلا الله</span><br><span style="font-size:11px;letter-spacing:.04em;color:var(--mute)">There is no god but God</span></div><button id="nx" aria-label="Next">→</button></div>
+<script>
+const D=[
+["Adam","آدم","🌍",[["🌿","Made from clay; God breathes the spirit into him"],["🙇","Angels bow to Adam; Iblis (Satan) refuses"],["🌳","One tree is forbidden"],["🐍","Shaytan (Satan) whispers: “eternal life”"],["🤲","Adam and Hawa (Eve) repent: “We wronged ourselves”"],["🌍","Sent down to earth with guidance"],["⚔️","Two sons: the first murder"],["🐦‍⬛","A crow shows how to bury"]],""],
+["Idris","إدريس","✍️",[["📜","Truthful and patient"],["⛰️","Raised to a high station"]],""],
+["Nuh (Noah)","نوح","🚢",[["📣","950 years of calling"],["🔨","Builds the Ark"],["🌊","The great flood"],["🕊️","Believers saved"]],"The Ark"],
+["Hud","هود","🌪️",[["🏛️","ʿAad: tall, mighty builders"],["📣","Hud, their brother: “Worship God alone”"],["🌱","Blessed with strength, gardens and springs"],["🗣️","They dare him: “Bring what you threaten!”"],["☁️","A cloud they thought was rain"],["🌬️","A roaring wind: 7 nights, 8 days"],["🛡️","Hud and the believers saved"]],""],
+["Salih","صالح","🐪",[["🏔️","Thamud: homes carved in mountains"],["📣","Salih, their brother: “Worship God alone”"],["🪨","A she-camel as a sign from God"],["💧","Water shared: her day, their day"],["⚡","They hamstring her"],["⏳","Three days of warning"],["💥","A mighty blast and earthquake"],["🛡️","Salih and the believers saved"]],"She-camel from rock"],
+["Ibrahim","إبراهيم","🌟",[["🌙","Seeks God: star, moon, sun"],["🔨","Breaks the idols"],["🔥","Thrown in the fire… “Be cool!”"],["🕋","Raises the Kaʿbah with his son Ismail"],["🐦","Four birds: how God revives the dead"]],"Fire made cool and safe",1],
+["Lut (Lot)","لوط","🏜️",[["🏙️","Men desired men, not women, and committed shameful acts"],["📣","They rejected his warnings"],["🌧️","Destroyed by God’s command"],["🛡️","His family and followers saved"],["💔","Except his wife: she was among the wrongdoers"]],""],
+["Ismail","إسماعيل","🐏",[["💧","Zamzam springs forth"],["🐏","Ransomed by a ram"],["🕋","Raises the Kaʿbah with his father Ibrahim"]],"Zamzam"],
+["Ishaq (Isaac)","إسحاق","🌱",[["👶","Glad tidings in old age"],["🧬","Line of many prophets"]],""],
+["Yaqub (Jacob)","يعقوب","🌤️",[["🧔","Patience: “beautiful patience”"],["👦","Twelve sons"]],""],
+["Yusuf (Joseph)","يوسف","🌙",[["⭐","Dream: 11 stars, sun, moon"],["🕳️","Thrown in a well"],["⛓️","Prison, then truth shines"],["👑","Rules Egypt’s storehouses"],["🤝","Forgives his brothers"]],"Interprets dreams"],
+["Ayyub (Job)","أيوب","🌿",[["🤲","Loses health and wealth"],["💧","Patience… a healing spring"]],"Healed by a spring"],
+["Shuayb","شعيب","⚖️",[["⚖️","“Give full measure!”"],["📣","Madyan turns away"]],""],
+["Musa (Moses)","موسى","🌊",[["👶","Baby Musa: set afloat in the river"],["📣","Sent to Pharaoh and the Children of Israel"],["🔥","Burning bush: God speaks"],["🐍","Staff becomes a serpent"],["✋","Hand shines white"],["🌊","The sea splits"],["📜","The Torah"],["🐂","The golden calf while he is away"]],"Staff · Hand · Sea",0],
+["Harun (Aaron)","هارون","🤝",[["🗣️","Eloquent voice for Musa"],["🤝","Stands by his brother"]],""],
+["Dhul-Kifl","ذو الكفل","🛡️",[["🛡️","Steadfast and patient"]],""],
+["Dawud (David)","داود","🎶",[["🪨","Defeats Jalut (Goliath)"],["🎶","Mountains and birds sing"],["🔩","Iron softens in hand"],["📖","The Psalms"]],"Iron softened"],
+["Sulayman (Solomon)","سليمان","👑",[["🐜","Speaks with and understands all animals"],["🧞","Commands the jinn"],["🌬️","Rides the wind"],["💰","Wealth and a kingdom like no other"],["🐦","The hoopoe and the Queen of Sheba"]],"Animals · Jinn · Wealth"],
+["Ilyas (Elijah)","إلياس","⚡",[["🗿","Calls out the idol Baʿl"],["📣","“Will you not fear God?”"]],""],
+["Alyasa (Elisha)","اليسع","🌾",[["🌾","Continues the call"]],""],
+["Yunus (Jonah)","يونس","🐋",[["🚢","Leaves his people"],["🐋","Swallowed by a whale"],["🌌","Cries in darkness: “La ilaha illa Anta” (There is no god but You)"],["🏖️","Saved and returned"]],"Saved from the whale"],
+["Zakariyya","زكريا","🤲",[["🤲","Silent, tender prayer"],["👶","A son in old age: Yahya (John)"]],"Blessed with Yahya"],
+["Yahya (John)","يحيى","🕊️",[["🎁","Answer to Zakariyya’s prayer"],["📖","Wisdom as a child"],["🕊️","Pure and devout"]],""],
+["Isa (Jesus)","عيسى","☁️",[["📣","Sent to the Children of Israel"],["🌴","Born miraculously to Maryam"],["👶","Speaks from the cradle"],["👁️","Heals the blind"],["🕊️","Raises the dead — by God’s leave"],["🍽️","A table from heaven"],["🛡️","Some plotted to crucify him, but it only seemed so"],["☁️","God raised him up to the heavens"],["🔙","He will return"]],"Many miracles, by God’s leave"],
+["Muhammad ﷺ","محمد","🌕",[["#","Calling & miracles"],["⛰️","Cave of Hira: “Read!”"],["📖","The Quran: the miracle still with us today"],["🌕","The moon split"],["💚","Sent as a mercy to all mankind"],["#","The Night Journey · Isra"],["🐎","Rides the Buraq (a swift white steed) with Jibril (Gabriel)"],["📍","Makkah → Madinah → Jerusalem"],["🕌","Leads all the prophets in prayer at Al-Aqsa"],["#","The Ascent · Miraj"],["🌌","Rises through the seven heavens with Jibril"],["🤝","Meets Adam, Isa, Yusuf, Idris, Harun, Musa, Ibrahim"],["🌳","Sidrat al-Muntaha (the Lote Tree of the Utmost Boundary): Jibril goes no further"],["🗣️","Speaks with God: prayer gifted"],["🕋","Seal of the prophets"]],"The Quran · Isra & Miraj",0,1]
+];
+const TT=['First human · Safiyullah (chosen of God)','The truthful · raised to a high station','Najiyullah (saved by God) · first messenger to the earth','Sent to the people of ʿAad','Sent to Thamud · the she-camel','Khalilullah · Friend of God','Warner of his people','The patient · helped raise the Kaʿbah','Glad tidings in old age','Israel · father of the 12 tribes','The truthful · the best of stories','Model of patience','Orator of the prophets','Kalimullah · God spoke to him · the Torah','Helper and spokesman of Musa','The steadfast','Khalifah on earth · the Psalms (Zabur)','King of men, jinn and beasts','Challenger of idol worship','Successor of Ilyas','Dhun-Nun · Man of the whale','Guardian of Maryam','Given wisdom as a child','Al-Masih (the Messiah) · Word of God · the Injil','Seal of the prophets · Mercy to the worlds · the Quran'],SP=[0,13,24],REF=['Al-Baqarah 2:30–39 · Al-Aʿraf 7:11–25 · Al-Maʾidah 5:27–31 (the two sons, the crow)','Maryam 19:56–57 · Al-Anbiya 21:85','Hud 11:25–49 · Al-Muʾminun 23:23–30 · Surah Nuh (71)','Al-Aʿraf 7:65–72 · Hud 11:50–60 · Al-Ahqaf 46:21–26','Al-Aʿraf 7:73–79 · Hud 11:61–68 · Ash-Shuʿara 26:141–159','Al-Anbiya 21:51–70 · Al-Anʿam 6:74–79 · Al-Baqarah 2:124–131 · Al-Hajj 22:78 (named us Muslims) · Surah Ibrahim (14)','Al-Aʿraf 7:80–84 · Hud 11:77–83 · Al-ʿAnkabut 29:28–35 · At-Tahrim 66:10','As-Saffat 37:99–113 · Al-Baqarah 2:125–127 · Maryam 19:54–55','Hud 11:69–73 · As-Saffat 37:112–113 · Al-Anbiya 21:72','Yusuf 12:4–6, 12:83–87 · Al-Baqarah 2:132–133','Surah Yusuf (12)','Al-Anbiya 21:83–84 · Sad 38:41–44','Al-Aʿraf 7:85–93 · Hud 11:84–95 · Ash-Shuʿara 26:176–191','Ta-Ha 20:9–98 · Al-Qasas 28:3–43 · Ash-Shuʿara 26:10–68 · Al-Aʿraf 7:103–156 · An-Nisa 4:164 (God spoke to Musa)','Ta-Ha 20:29–36, 90–94 · Al-Aʿraf 7:142','Al-Anbiya 21:85–86 · Sad 38:48','Sad 38:17–26 · Saba 34:10–11 · Al-Anbiya 21:78–80 · Al-Baqarah 2:249–251','An-Naml 27:15–44 · Saba 34:12–14 · Sad 38:30–40 · Al-Anbiya 21:81–82','As-Saffat 37:123–132 · Al-Anʿam 6:85','Al-Anʿam 6:86 · Sad 38:48','As-Saffat 37:139–148 · Al-Anbiya 21:87–88 · Al-Qalam 68:48–50','Maryam 19:2–11 · Al-Imran 3:37–41 · Al-Anbiya 21:89–90','Maryam 19:12–15 · Al-Imran 3:39','Al-Imran 3:35–59 · Maryam 19:16–36 · Al-Maʾidah 5:110–118 · An-Nisa 4:157–158 · As-Saff 61:6','Al-ʿAlaq 96:1–5 · Al-Qamar 54:1 · Al-Anbiya 21:107 · Al-Isra 17:1 · An-Najm 53:1–18 · Al-Ahzab 33:40'];
+const MK={2:'“a madman” (54:9)',3:'“foolish” and “liars” (7:66)',4:'“bewitched” (26:153)',12:'“bewitched” and “liars” (26:185–186)',13:'“a sorcerer and a liar” (40:24)',23:'“clear magic” (5:110)',24:'“magician”, “poet”, “madman”, “liar” (38:4, 21:5, 15:6)'},
+DT={1:'Raised to a high station (19:57)',2:'Lived 950 years calling his people (29:14)',10:'Died as a Muslim, praying to join the righteous (12:101)',13:'The angel of death came to him (hadith); he asked to die near the Holy Land',17:'Died leaning on his staff; the jinn learned only when a termite ate it (34:14)',21:'Reports differ; the Quran doesn’t detail it',22:'Killed by a tyrant, according to tradition',23:'Not killed or crucified: God raised him (4:157–158). He will return',24:'Passed away in Madinah at 63, as all mortals do (3:144, 39:30)'},
+DET={'3-0':'ʿAad raised towering monuments and fortresses, as if they would live forever (26:128–129).','3-1':'Hud was one of their own. He asked no reward, only that they worship God alone.','3-3':'They answered his warning with a dare: bring us what you threaten, if you are truthful (7:70).','3-4':'They saw a cloud heading for their valleys and cheered, “It brings us rain!” Hud said: no, it is what you hurried for (46:24).','3-5':'A furious wind blew for seven nights and eight days, leaving them like fallen palm trunks (69:6–7).','3-6':'God saved Hud and those with him by His mercy (7:72; 11:58).','4-0':'Thamud carved homes out of mountains and built palaces on the plains (7:74; 26:149).','4-2':'They demanded a sign, and God sent a she-camel (7:73; 11:64).','4-3':'Salih set a fair rule: the water was divided between her and them (26:155; 54:28).','4-4':'The most wretched among them hamstrung her (91:12–14).','4-5':'Salih told them to enjoy their homes for three days: a promise that would not be proved false (11:65).','4-6':'A mighty blast and a violent earthquake seized them, and by morning they lay lifeless in their homes (11:67; 7:78).','4-7':'God saved Salih and those who believed (11:66).','0-0':'God shaped Adam from clay and breathed His spirit into him (15:28–29; 38:71–72).','0-1':'God commanded the angels to bow to Adam. All obeyed except Iblis, who said: I am better than him (7:11–12).','0-2':'God told Adam and his wife to enjoy Paradise but not to approach one tree (7:19). The Quran doesn’t name the tree.','0-3':'Shaytan whispered to them, promising eternal life. The Quran blames his deception, not Hawa alone.','0-4':'They quickly cried: “Our Lord, we have wronged ourselves” (7:23). God accepted Adam’s repentance (2:37).','0-5':'God sent them down to earth with guidance for all who follow it (2:36–38).','5-4':'Ibrahim asked God to show him how He gives life to the dead. God told him to take four birds, call them, and they came to him in haste (2:260).','10-1':'His brothers threw him in a well and brought his shirt stained with false blood (12:15–18).','10-2':'Falsely accused after refusing temptation, he chose prison over sin (12:23–35).','10-3':'After interpreting the king’s dream of lean and fat cows, he was made keeper of the storehouses and saved Egypt from famine (12:43–55).','10-4':'He told them: no blame on you today, may God forgive you (12:92).','17-4':'The hoopoe reported a queen of Sheba who worshipped the sun. Sulayman sent a letter, and she came and submitted with him to God (27:20–44).','13-0':'His mother, inspired by God, placed him in the river. Pharaoh’s own household took him in (28:7–9).','13-7':'While Musa was on the mountain, his people made a calf. Harun warned them, but they would not listen (20:90–92).','0-6':'One son killed his brother: the first murder on earth. The sons aren’t named in the Quran.','0-7':'God sent a crow scratching the ground to show him how to bury his brother. He was filled with regret.','2-1':'He built the Ark by God’s command while his people laughed at him (11:38).','5-1':'He broke their idols and left the biggest one, to show they could neither speak nor help.','5-2':'They lit a huge fire and threw him in. God said: “O fire, be coolness and safety for Ibrahim” (21:69).','10-0':'He saw eleven stars, the sun and the moon bowing to him (12:4).','13-3':'His staff became a serpent and swallowed the magicians’ ropes. The magicians fell in prostration.','13-5':'He struck the sea with his staff; it split into great mountains of water and Bani Israel crossed safely.','17-0':'He understood an ant warning her colony, smiled, and thanked God (27:18–19).','20-2':'In the darkness he cried: “There is no god but You, glory to You, I was among the wrongdoers” (21:87).','23-2':'As a baby he spoke: “I am the servant of God; He has made me a prophet” (19:30).','24-6':'The Buraq, a swift white steed, carried him with Jibril in a single night (17:1).','24-12':'Sidrat al-Muntaha: the boundary no creature passes. Jibril stopped here (53:13–18).','24-13':'There the five daily prayers were given (hadith).'};
+const DET2={'24-2':'The miracles of earlier prophets, like the staff and the sea, belonged to their own time. The signs of Muhammad ﷺ, such as the splitting of the moon (54:1) and the Night Journey, are past events reported in the Quran and hadith. The Quran is the one miracle that remains today. God promised to preserve it (15:9) and challenges anyone to bring a chapter like it (2:23; 10:38). The Prophet ﷺ said that what he was given was mainly a revelation from God.','3-0':'The Quran speaks of Iram of the pillars, a city whose like had never been created (89:7–8). Hud reminded them that God made them successors after the people of Nuh and increased them in strength (7:69), but they built on every height just to show off (26:128–129).','3-5':'The wind destroyed everything by its Lord’s command, and by morning only their homes could be seen (46:25).','4-2':'The Quran calls her God’s she-camel, a sign for them, and Salih warned them to leave her to graze on God’s earth or a painful punishment would seize them (7:73). Tradition says she came out of a rock.','4-6':'After three days a mighty blast and a violent earthquake struck. Those who had rejected the warning were left lifeless in their homes, as if they had never lived there (11:67–68; 7:78).','2-1':'God told him to build the Ark under His watch and revelation (11:37). Each time the leaders of his people passed by, they ridiculed him. He answered that they would be the ones mocked in time (11:38).','2-2':'Nuh called his people night and day for 950 years, and only a few believed (29:14). When God’s command came, water gushed from the earth and poured from the sky (11:40; 54:11–12). He carried the believers and a pair of every kind in the Ark. The waves rose like mountains. One of his sons refused to board, saying he would climb a mountain, and was drowned (11:42–43). Then the water was swallowed and the Ark came to rest on Mount Judi (11:44).','0-1':'Iblis was from the jinn (18:50) and refused out of pride, saying he was made of fire and Adam of clay (7:12). He asked for time until the Day of Judgement and vowed to mislead people (7:14–17).','0-3':'The Quran says Shaytan whispered to both of them, swearing he was a sincere advisor (7:20–21). In Surah Ta-Ha he whispers to Adam: shall I show you the tree of eternity and a kingdom that never decays? (20:120). The slip is attributed to both (2:36) and to Shaytan’s deception; the Quran never blames Hawa alone. It also names neither Hawa nor an apple.','13-0':'God told his mother to nurse him and, if afraid, cast him into the river without fear or grief, for He would return him and make him a messenger (28:7). She was filled with worry until God strengthened her heart. His sister followed him, he refused other nurses, and he was returned to his mother (28:10–13).','0-7':'Both brothers offered a sacrifice; one was accepted and the other was not. The rejected one threatened to kill his brother, who replied that he would never raise a hand against him, out of fear of God (5:27–28). He killed him anyway. Then God sent a crow to scratch the earth and show him how to bury the body, and he cried out in regret (5:30–31).','5-2':'After he broke the idols, his people said: burn him (21:68). God commanded the fire to be coolness and safety for Ibrahim (21:69). They wanted to harm him, but God made them the losers (21:70). Tradition adds that they launched him from a catapult.','13-5':'Musa left by night with Bani Israel. When Pharaoh’s army caught up, his people feared being overtaken, but he answered that his Lord was with him and would guide him (26:61–62). God told him to strike the sea; it split, each part like a great mountain (26:63). Pharaoh and his army were drowned (26:66).','20-2':'Yunus left his people in anger before God’s permission. At sea the lot fell on him and the whale swallowed him (37:139–142). In three layers of darkness he called out to God (21:87). God saved him, and his people believed (37:147–148; 10:98).','24-6':'The Quran says God took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa (17:1). Authentic hadith add the Buraq, prayer with the prophets at Al-Aqsa, the ascent through the heavens, and the gift of the five prayers.'};
+function S(i){const a=[...D[i][3],['#','Reaction & passing']];if(MK[i])a.push(['🗯️','Mocked as: '+MK[i]]);a.push(['⚰️',DT[i]||'Passing not detailed in the Quran']);return a}
+function op(i,j){if(typeof moved!=='undefined'&&moved)return;const s=S(i)[j],o=document.createElement('div');o.id='ov';
+o.innerHTML=`<div class="ob"><div class="oe">${s[0]}</div><h3>${s[1]}</h3><p>${DET[i+'-'+j]||''}</p>${DET2[i+'-'+j]?`<div class="mr" style="display:none">${DET2[i+'-'+j]}</div><button class="mb">Read more ▾</button>`:''}<small>${D[i][0]} · ${REF[i]}</small><em>TAP TO ZOOM OUT</em></div>`;
+const b=o.querySelector('.mb');if(b)b.onclick=e=>{e.stopPropagation();const m=o.querySelector('.mr'),h=m.style.display==='none';m.style.display=h?'block':'none';b.textContent=h?'Show less ▴':'Read more ▾'};
+o.onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),350)};document.body.appendChild(o)}
+const T=document.getElementById('track'),dots=document.getElementById('dots'),now=document.getElementById('now');
+let h='<section class="p intro on"><div class="n">25 PROPHETS</div><h1>Word2GOD</h1><div class="ar">رسالة واحدة</div><i class="tr">Risalah wahidah · “One Message”</i><p>From Adam to Muhammad ﷺ, every prophet called to the One God.</p><p style="font-size:14px">“No messenger came to them but they mocked him” (36:30)</p><div class="hint">→</div></section>';
+D.forEach((d,i)=>{
+ h+=`<section class="p" style="--h:${(i*15+30)%360}"><div class="n">${String(i+1).padStart(2,'0')} / 25</div><div class="sym">${d[2]}</div><h2 class="name">${d[0]}</h2><div class="arn">${d[1]}</div><div class="ttl">${TT[i]}</div>${SP.includes(i)?'<div class="spk">🗣️ God spoke to him</div>':''}`;
+ if(d[6]) h+=`<div class="muslim"><big>رحمة للعالمين</big><i class="tr">Rahmatan lil-ʿalamin · “a mercy to all the worlds”</i><span>Sent as a <b>mercy to all mankind</b></span></div>`;
+ if(i===24) h+=`<div class="muslim beat"><big><span class="hbi">📖</span> القرآن</big><i class="tr">The Last Book of Revelation · the Holy Quran</i><span>The one miracle that <b>still lives with us today</b>: preserved, and still challenging everyone to bring a single chapter like it</span></div>`;
+ if(d[5]) h+=`<div class="muslim"><big>المسلمين</big><i class="tr">Al-Muslimin · “those who submit to God”</i><span>Ibrahim named us <b>Muslims</b>: those who submit to God</span></div>`;
+ h+='<div class="sc">'+S(i).map((s,j)=>s[0]==='#'?`<div class="gh">${s[1]}</div>`:`<div class="s" onclick="op(${i},${j})"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')+'</div>';
+ if(d[4]) h+=`<div class="m">✨ ${d[4]}</div>`;
+ h+='<div class="ref">📖 '+REF[i]+'</div><div class="msg">☝️ WORSHIP GOD ALONE</div></section>';
+});
+T.innerHTML=h;
+const P=[...T.children];
+P.forEach((p,i)=>{const e=document.createElement('i');e.onclick=()=>go(i);dots.appendChild(e)});
+let cur=-1;
+function go(i){i=Math.max(0,Math.min(P.length-1,i));T.scrollTo({left:P[i].offsetLeft-(T.clientWidth-P[i].offsetWidth)/2,behavior:'smooth'})}
+function upd(){
+ const c=T.scrollLeft+T.clientWidth/2;let b=0,bd=1e9;
+ P.forEach((p,i)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-c);if(d<bd){bd=d;b=i}});
+ if(b===cur)return;cur=b;
+ P.forEach((p,i)=>p.classList.toggle('on',i===b));
+ [...dots.children].forEach((e,i)=>e.classList.toggle('on',i===b));
+ now.textContent=b?D[b-1][0]:'Begin';
+}
+T.addEventListener('scroll',upd,{passive:true});
+T.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){T.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const zv=document.getElementById('zv'),zc=document.getElementById('zc'),N=D.length;
+let z=48,tx=20,moved=false;
+function cl(){const W=zv.clientWidth;tx=Math.min(30,Math.max(W-N*z-30,tx))}
+function zr(){const W=zv.clientWidth;let h='<div class="zl"></div>';
+ D.forEach((d,i)=>{const x=tx+i*z;if(x+z<-20||x>W+20)return;
+  const sz=Math.max(22,Math.min(50,z*.6));let c=`<div class="zs" style="width:${sz}px;height:${sz}px;font-size:${sz*.6}px;animation-delay:${-(i%5)*.28}s">${d[2]}</div>`;
+  if(z>=100)c+=`<div class="zn">${d[0]}</div>`;
+  if(z>=170)c+=`<div class="zt">${TT[i]}</div>`;
+  if(z>=280)c+=S(i).map((s,j)=>s[0]==='#'?`<div class="gh">${s[1]}</div>`:`<div class="zi" onclick="event.stopPropagation();op(${i},${j})"><b>${s[0]}</b>${s[1]}</div>`).join('');
+  if(z>=280)c+=`<div class="zr">📖 ${REF[i]}</div>`;
+  if(z>=280&&d[4])c+=`<div class="m">✨ ${d[4]}</div>`;
+  h+=`<div class="zn0" style="left:${x}px;width:${z}px;padding-top:${(50-sz)/2}px;--h:${(i*15+30)%360}" onclick="zo(${i})">${SP.includes(i)?'<div class="zk">🗣️</div>':''}${c}</div>`});
+ zc.innerHTML=h}
+function zat(f,cx){const nz=Math.max(34,Math.min(420,z*f)),k=nz/z;tx=cx-(cx-tx)*k;z=nz;cl();zr()}
+function zo(i){if(moved)return;document.body.classList.remove('z');setTimeout(()=>go(i+1),30)}
+document.getElementById('zb').onclick=()=>{const o=document.body.classList.toggle('z');if(o){cl();zr()}};
+document.getElementById('zp').onclick=()=>zat(1.4,zv.clientWidth/2);
+document.getElementById('zm').onclick=()=>zat(1/1.4,zv.clientWidth/2);
+zv.addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){tx-=e.deltaX;cl();zr()}else zat(e.deltaY<0?1.15:1/1.15,e.clientX)},{passive:false});
+const pt=new Map();let pd=0;
+zv.addEventListener('pointerdown',e=>{pt.set(e.pointerId,e);moved=false;if(pt.size==2){const [a,b]=[...pt.values()];pd=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}});
+zv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const o=pt.get(e.pointerId);
+ if(pt.size==2){pt.set(e.pointerId,e);const [a,b]=[...pt.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd){zat(d/pd,(a.clientX+b.clientX)/2)}pd=d;moved=true}
+ else{const dx=e.clientX-o.clientX;if(Math.abs(dx)>0){tx+=dx;moved=moved||Math.abs(dx)>2;cl();zr()}pt.set(e.pointerId,e)}});
+const pe=e=>{pt.delete(e.pointerId);pd=0;setTimeout(()=>{if(!pt.size)moved=false},60)};
+zv.addEventListener('pointerup',pe);zv.addEventListener('pointercancel',pe);
+addEventListener('resize',()=>{if(document.body.classList.contains('z')){cl();zr()}});
+const CFG={donate:'https://donate.stripe.com/5kQ14o5LF3qpep60M89ws01',email:'1wordtogod@gmail.com',endpoint:''};
+const PG=location.href.split('#')[0],TXT='Word2GOD: the prophets of the Quran, one God, one message';
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
+const sh=document.createElement('div');sh.id='sh';document.body.appendChild(sh);
+const mm=document.createElement('button');mm.id='mm';mm.textContent='⋯';mm.setAttribute('aria-label','Install, share and feedback');document.getElementById('bar').appendChild(mm);
+sh.onclick=e=>{if(e.target===sh||e.target.id==='bx')sh.classList.remove('on')};
+mm.onclick=()=>{
+ const u=encodeURIComponent(PG),t=encodeURIComponent(TXT+' '),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+ let h='<div class="sb">';
+ if(!sa)h+='<h4>Install</h4><button class="bt g" id="bi">📲 Add to Home Screen</button><div id="ih" style="display:none;font-size:14px;color:var(--mute);margin:6px 0"></div>';
+ h+=`<h4>Share</h4><div class="row"><a class="bt" href="https://wa.me/?text=${t}${u}" target="_blank" rel="noopener">WhatsApp</a><a class="bt" href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener">Telegram</a><a class="bt" href="https://twitter.com/intent/tweet?text=${t}&url=${u}" target="_blank" rel="noopener">X</a><a class="bt" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a></div><button class="bt" id="bc">🔗 Copy link</button>${navigator.share?'<button class="bt" id="bn">Share…</button>':''}`;
+ if(CFG.donate)h+=`<h4>Support</h4><a class="bt g" href="${CFG.donate}" target="_blank" rel="noopener">💚 Support this Da’wa</a>`;
+ if(CFG.email||CFG.endpoint)h+='<h4>Feedback</h4><input id="fn" placeholder="Name (optional)"><textarea id="fm" rows="4" placeholder="Your comment or correction…"></textarea><button class="bt" id="fs">Send</button><div id="fr" style="font-size:14px;color:var(--gold)"></div>';
+ h+='<button class="bt" id="bx">Close</button></div>';
+ sh.innerHTML=h;sh.classList.add('on');
+ const $=id=>sh.querySelector('#'+id);
+ if($('bi'))$('bi').onclick=()=>{if(dip){dip.prompt();dip=null}else{const x=$('ih');x.style.display='block';x.textContent=ios?'In Safari, tap the Share icon, then “Add to Home Screen”.':'Open your browser menu (⋮) and choose “Install app” or “Add to Home screen”.'}};
+ $('bc').onclick=()=>{const b=$('bc');(navigator.clipboard?navigator.clipboard.writeText(PG):Promise.reject()).then(()=>b.textContent='✓ Copied').catch(()=>b.textContent=PG)};
+ if($('bn'))$('bn').onclick=()=>navigator.share({title:TXT,url:PG}).catch(()=>{});
+ if($('fs'))$('fs').onclick=()=>{const m=$('fm').value.trim(),n=$('fn').value.trim(),r=$('fr');if(!m)return;
+  if(CFG.endpoint)fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,message:m,page:PG})}).then(x=>{r.textContent=x.ok?'JazakAllahu khayran! Received.':'Could not send. Please try again.';if(x.ok)$('fm').value=''}).catch(()=>r.textContent='Could not send. Please try again.');
+  else location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Feedback: One Message')+'&body='+encodeURIComponent(m+(n?'\n\n'+n:''))};
+};
+upd();
+</script>
+</body>
+</html>
